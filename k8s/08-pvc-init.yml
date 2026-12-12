@@ -23,8 +23,13 @@ spec:
       containers:
         - name: init
           image: apache/superset:6.1.0
-          command: ["bash", "-c", "superset db upgrade && superset fab create-admin --username admin --firstname Admin --lastname User --email admin@example.com --password changeme && superset init"]
+          command: ["bash", "-c", "superset db upgrade && superset fab create-admin --username admin --firstname Admin --lastname User --email admin@example.com --password \"$SUP...ORD\ && superset init"]
           env:
+            - name: SUPERSET_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: superset-secrets
+                  key: admin-password
             - name: DATABASE_HOST
               value: superset-postgres
             - name: DATABASE_PORT
